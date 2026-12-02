@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life & Moments Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Life & Moments ✨</h1>
+    <p>Your personal space to plan, focus and grow.</p>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <h2>Make room for what matters.</h2>
+      <p>Plan your days, organise your moments and track your year.</p>
+    </section>
+
+    <section class="calendar-section">
+      <div class="section-heading">
+        <h2>Your Calendar</h2>
+        <div class="calendar-controls">
+          <button id="prevBtn">←</button>
+          <span id="calendarTitle">2026</span>
+          <button id="nextBtn">→</button>
+        </div>
+      </div>
+
+      <div class="zoom-controls">
+        <button data-view="year">Year</button>
+        <button data-view="month">Month</button>
+        <button data-view="week">Week</button>
+        <button data-view="day">Day</button>
+      </div>
+
+      <div id="calendar"></div>
+    </section>
+
+    <section class="planner-section">
+      <h2>Add a moment 📝</h2>
+
+      <form id="eventForm">
+        <input id="eventTitle" type="text"
+          placeholder="What do you need to do?" required>
+
+        <input id="eventDate" type="date" required>
+
+        <input id="eventTime" type="time">
+
+        <select id="eventCategory">
+          <option value="Task">Task</option>
+          <option value="Work">Work</option>
+          <option value="Event">Event</option>
+          <option value="Reminder">Reminder</option>
+        </select>
+
+        <button type="submit">Add to planner +</button>
+      </form>
+    </section>
+
+    <section class="moments-section">
+      <h2>Your upcoming moments 🌷</h2>
+      <div id="eventList"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Made for your everyday moments ♡</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
