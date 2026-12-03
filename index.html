@@ -4,75 +4,261 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Life & Moments Planner</title>
+  <meta name="theme-color" content="#f2eff6">
+  <title>Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="app-header">
-    <h1>Life & Moments ✨</h1>
-    <p>Your personal space to plan, focus and grow.</p>
-  </header>
+  <!-- Opening logo screen -->
+  <section id="intro" class="intro">
+    <div class="intro-logo">Planner</div>
+  </section>
 
-  <main class="container">
+  <div id="app" class="app hidden">
 
-    <section class="welcome">
-      <h2>Make room for what matters.</h2>
-      <p>Plan your days, organise your moments and track your year.</p>
-    </section>
+    <!-- Main workspace -->
+    <main class="workspace">
 
-    <section class="calendar-section">
-      <div class="section-heading">
-        <h2>Your Calendar</h2>
-        <div class="calendar-controls">
-          <button id="prevBtn">←</button>
-          <span id="calendarTitle">2026</span>
-          <button id="nextBtn">→</button>
+      <!-- HOME: first-time year setup and calendar -->
+      <section id="homePage" class="page">
+
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayLabel"></p>
+            <h1 id="homeHeading">Your calendar</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="year-control">
+              <span>Year</span>
+              <input id="yearInput" type="number" min="1900" max="2200" value="2026" aria-label="Calendar year">
+              <button id="applyYear" type="button">Go</button>
+            </label>
+            <button id="wideModeButton" class="icon-button" type="button" title="Toggle wide mobile view" aria-label="Toggle wide view">↔</button>
+          </div>
+        </header>
+
+        <!-- First-time year selection -->
+        <section id="firstYearSetup" class="first-year-setup hidden">
+          <p class="eyebrow">LET'S BEGIN</p>
+          <h2>Which year would you like to plan?</h2>
+          <p>Your selected year will be remembered on this device. You can change it whenever you need to.</p>
+          <div class="setup-year-control">
+            <button id="setupYearDown" type="button" aria-label="Previous year">−</button>
+            <input id="setupYearInput" type="number" min="1900" max="2200" value="2026" aria-label="Choose your year">
+            <button id="setupYearUp" type="button" aria-label="Next year">+</button>
+          </div>
+          <button id="startPlanning" class="primary-button" type="button">Continue</button>
+        </section>
+
+        <!-- Calendar content -->
+        <section id="calendarContent" class="calendar-content hidden">
+
+          <div class="month-navigation">
+            <button id="previousMonth" class="round-button" type="button" aria-label="Previous month">‹</button>
+            <div class="month-title">
+              <p class="eyebrow" id="calendarYearLabel">2026</p>
+              <h2 id="monthLabel">December</h2>
+            </div>
+            <button id="nextMonth" class="round-button" type="button" aria-label="Next month">›</button>
+          </div>
+
+          <div class="calendar-card">
+            <div class="weekday-row">
+              <span class="sunday-label">Sun</span>
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+            </div>
+            <div id="calendarGrid" class="calendar-grid"></div>
+          </div>
+
+          <div class="calendar-legend">
+            <span><i class="legend-swatch sunday-swatch"></i> Sunday</span>
+            <span><i class="legend-swatch task-swatch"></i> Saved task</span>
+          </div>
+
+          <div class="calendar-bottom">
+            <button id="todayButton" class="subtle-button" type="button">Go to today</button>
+            <button id="holidaySettingsButton" class="subtle-button" type="button">Holiday settings</button>
+          </div>
+
+          <section class="month-upcoming">
+            <div class="section-title-row">
+              <h3>Tasks this month</h3>
+              <span id="monthTaskCount">0 tasks</span>
+            </div>
+            <div id="monthUpcomingList" class="task-list"></div>
+          </section>
+        </section>
+      </section>
+
+      <!-- OVERVIEW -->
+      <section id="overviewPage" class="page hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">YOUR SAVED PLANS</p>
+            <h1>Overview</h1>
+          </div>
+          <button id="overviewWideButton" class="icon-button" type="button" title="Toggle wide mobile view" aria-label="Toggle wide view">↔</button>
+        </header>
+
+        <div class="overview-controls">
+          <input id="searchTasks" type="search" placeholder="Search tasks or categories..." aria-label="Search tasks">
+          <select id="filterCategory" aria-label="Filter by category">
+            <option value="all">All categories</option>
+            <option value="College">College</option>
+            <option value="School">School</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="filterYear" aria-label="Filter by year">
+            <option value="all">All years</option>
+          </select>
         </div>
+
+        <div id="overviewList" class="overview-list"></div>
+      </section>
+
+      <!-- DAY DETAILS -->
+      <section id="dayPage" class="page hidden">
+        <header class="day-topbar">
+          <button id="dayBackButton" class="text-button" type="button">← Calendar</button>
+          <span class="eyebrow">DAILY PLAN</span>
+          <button id="dayWideButton" class="icon-button" type="button" title="Toggle wide mobile view" aria-label="Toggle wide view">↔</button>
+        </header>
+
+        <div class="day-navigation">
+          <button id="previousDay" class="round-button" type="button" aria-label="Previous day">‹</button>
+          <div class="day-heading">
+            <p class="eyebrow" id="dayWeekday"></p>
+            <h1 id="dayDateHeading"></h1>
+            <p id="dayHolidayLabel" class="holiday-note"></p>
+          </div>
+          <button id="nextDay" class="round-button" type="button" aria-label="Next day">›</button>
+        </div>
+
+        <div class="day-layout">
+          <section class="day-tasks-panel">
+            <div class="section-title-row">
+              <h2>Saved for this day</h2>
+              <span id="dayTaskCount">0</span>
+            </div>
+            <div id="dayTaskList" class="task-list"></div>
+          </section>
+
+          <section class="form-panel">
+            <p class="eyebrow">NEW TASK OR EVENT</p>
+            <h2>Add to this day</h2>
+
+            <form id="taskForm">
+              <label for="taskTitle">Task or event title <span class="required">*</span></label>
+              <input id="taskTitle" type="text" maxlength="100" placeholder="Enter a title" required>
+
+              <label for="taskCategory">Category <span class="required">*</span></label>
+              <select id="taskCategory" required>
+                <option value="College">College</option>
+                <option value="School">School</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <div id="customCategoryArea" class="hidden">
+                <label for="customCategory">Name your category <span class="required">*</span></label>
+                <input id="customCategory" type="text" maxlength="35" placeholder="Example: Dance, Sport, Exercise...">
+              </div>
+
+              <label for="categoryColor">Choose a category colour <span class="required">*</span></label>
+              <div class="colour-input-row">
+                <input id="categoryColor" type="color" value="#cfc3df" required>
+                <span id="colourName">Choose your colour</span>
+              </div>
+
+              <label for="reminderTime">Reminder time</label>
+              <input id="reminderTime" type="time">
+
+              <label for="timeFormat">Time display</label>
+              <select id="timeFormat">
+                <option value="12">12-hour time (AM / PM)</option>
+                <option value="24">24-hour time (railway time)</option>
+              </select>
+
+              <label for="taskNotes">Additional details</label>
+              <textarea id="taskNotes" rows="3" placeholder="Add notes if needed..."></textarea>
+
+              <button class="primary-button save-button" type="submit">Save and confirm</button>
+              <p id="formMessage" class="form-message" role="status"></p>
+            </form>
+          </section>
+        </div>
+
+        <p class="swipe-instruction">Swipe left or right to move between dates.</p>
+      </section>
+
+    </main>
+
+    <!-- Right-side desktop navigation -->
+    <aside class="right-sidebar">
+      <div class="sidebar-mark">P.</div>
+      <nav class="main-navigation">
+        <button class="nav-item active" data-page="home" type="button">
+          <span class="nav-icon">⌂</span>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-page="overview" type="button">
+          <span class="nav-icon">▤</span>
+          <span>Overview</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="sidebarHolidaySettings" class="nav-item" type="button">
+          <span class="nav-icon">☼</span>
+          <span>Settings</span>
+        </button>
       </div>
+    </aside>
 
-      <div class="zoom-controls">
-        <button data-view="year">Year</button>
-        <button data-view="month">Month</button>
-        <button data-view="week">Week</button>
-        <button data-view="day">Day</button>
-      </div>
+    <!-- Mobile navigation -->
+    <nav class="mobile-navigation">
+      <button class="nav-item active" data-page="home" type="button">
+        <span class="nav-icon">⌂</span><span>Home</span>
+      </button>
+      <button class="nav-item" data-page="overview" type="button">
+        <span class="nav-icon">▤</span><span>Overview</span>
+      </button>
+    </nav>
+  </div>
 
-      <div id="calendar"></div>
+  <!-- Holiday settings -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <section class="settings-dialog">
+      <button id="closeSettings" class="close-button" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">CALENDAR PREFERENCES</p>
+      <h2>Holiday settings</h2>
+      <p class="settings-copy">Choose which days should appear as holidays.</p>
+
+      <label class="toggle-row">
+        <span><strong>Sunday</strong><small>Mark every Sunday as a holiday</small></span>
+        <input id="sundayToggle" type="checkbox" checked>
+      </label>
+
+      <label class="toggle-row">
+        <span><strong>Second Saturday</strong><small>Optional monthly holiday</small></span>
+        <input id="secondSaturdayToggle" type="checkbox">
+      </label>
+
+      <button id="saveHolidaySettings" class="primary-button" type="button">Save settings</button>
     </section>
-
-    <section class="planner-section">
-      <h2>Add a moment 📝</h2>
-
-      <form id="eventForm">
-        <input id="eventTitle" type="text"
-          placeholder="What do you need to do?" required>
-
-        <input id="eventDate" type="date" required>
-
-        <input id="eventTime" type="time">
-
-        <select id="eventCategory">
-          <option value="Task">Task</option>
-          <option value="Work">Work</option>
-          <option value="Event">Event</option>
-          <option value="Reminder">Reminder</option>
-        </select>
-
-        <button type="submit">Add to planner +</button>
-      </form>
-    </section>
-
-    <section class="moments-section">
-      <h2>Your upcoming moments 🌷</h2>
-      <div id="eventList"></div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>Made for your everyday moments ♡</p>
-  </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
